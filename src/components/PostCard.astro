@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../site';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const href = `/posts/${post.id}/`;
+---
+
+<a class="post-card" href={href}>
+	<div class="meta">
+		<span class="category">{post.data.category}</span>
+		<time datetime={post.data.pubDate.toISOString()}>
+			{formatDate(post.data.pubDate)}
+		</time>
+	</div>
+	<h2>{post.data.title}</h2>
+	<p>{post.data.description.split('\n').join(' ')}</p>
+</a>

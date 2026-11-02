@@ -1,0 +1,14 @@
+---
+import { nav, site } from '../site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<p>© {year} {site.name}</p>
+		<nav class="footer-nav" aria-label="フッターナビゲーション">
+			{nav.map((item) => <a href={item.href}>{item.label}</a>)}
+		</nav>
+	</div>
+</footer>

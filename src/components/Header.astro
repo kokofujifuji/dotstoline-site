@@ -1,0 +1,20 @@
+---
+import { nav, site } from '../site';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+	<div class="header-inner">
+		<a class="site-logo" href="/">{site.name}</a>
+		<nav class="nav" aria-label="メインナビゲーション">
+			{
+				nav.map((item) => (
+					<a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+	</div>
+</header>

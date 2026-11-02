@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from '../../components/PostCard.astro';
+import Layout from '../../layouts/Layout.astro';
+
+const posts = (await getCollection('posts')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<Layout title="記事一覧" description="時事株価メディアの記事一覧です。株式・経済・投資の基礎をわかりやすくまとめています。">
+	<div class="page-wrap">
+		<header class="hero">
+			<h1 class="page-title">記事一覧</h1>
+			<p class="lead">公開日の新しい順に掲載しています。</p>
+		</header>
+		{
+			posts.length > 0 ? (
+				<div class="card-grid">
+					{posts.map((post) => (
+						<PostCard post={post} />
+					))}
+				</div>
+			) : (
+				<p class="empty-note">
+					まだ記事はありません。<code>src/content/posts/</code> に Markdown（.md）を追加してください。
+				</p>
+			)
+		}
+	</div>
+</Layout>

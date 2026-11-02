@@ -1,11 +1,40 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { getCollection } from 'astro:content';
+import PostCard from '../components/PostCard.astro';
 import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = (await getCollection('posts')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 ---
 
 <Layout>
-	<Welcome />
+	<div class="page-wrap">
+		<section class="hero">
+			<p class="meta">{site.tagline}</p>
+			<h1>{site.name}</h1>
+			<p class="lead">{site.description}</p>
+			<p class="lead lead-follow">
+				記事は <code>src/content/posts/</code> に Markdown を置くと、この一覧と <a href="/posts/">記事一覧</a> に自動で並びます。
+			</p>
+		</section>
+
+		<section>
+			<h2 class="section-title">新着記事</h2>
+			{
+				posts.length > 0 ? (
+					<div class="card-grid">
+						{posts.map((post) => (
+							<PostCard post={post} />
+						))}
+					</div>
+				) : (
+					<p class="empty-note">
+						まだ記事はありません。<code>src/content/posts/</code> に Markdown（.md）を追加すると、ここに表示されます。
+					</p>
+				)
+			}
+		</section>
+	</div>
 </Layout>

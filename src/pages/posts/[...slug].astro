@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import AffiliateButton from '../../components/AffiliateButton.astro';
+import SummaryBox from '../../components/SummaryBox.astro';
+import Layout from '../../layouts/Layout.astro';
+import { formatDate, toSummaryItems } from '../../site';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('posts');
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const summaryItems = toSummaryItems(post.data.description);
+---
+
+<Layout title={post.data.title} description={post.data.description.split('\n').join(' ')}>
+	<article class="page-wrap article">
+		<div class="meta">
+			<span class="category">{post.data.category}</span>
+			<time datetime={post.data.pubDate.toISOString()}>
+				公開日 {formatDate(post.data.pubDate)}
+			</time>
+			{
+				post.data.updatedDate && (
+					<time datetime={post.data.updatedDate.toISOString()}>
+						更新日 {formatDate(post.data.updatedDate)}
+					</time>
+				)
+			}
+		</div>
+		<h1>{post.data.title}</h1>
+		<SummaryBox items={summaryItems} />
+		<div class="prose">
+			<Content />
+		</div>
+		{
+			post.data.affiliate && (
+				<AffiliateButton
+					href={post.data.affiliate.href}
+					microcopy={post.data.affiliate.microcopy}
+					label={post.data.affiliate.label}
+				/>
+			)
+		}
+		<a class="back-link" href="/posts/">← 一覧へ戻る</a>
+	</article>
+</Layout>

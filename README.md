@@ -1,46 +1,46 @@
-# Astro Starter Kit: Basics
+# 時事株価メディア
 
-```sh
-npm create astro@latest -- --template basics
+SEO・アフィリエイト運用を想定した日本語ブログの箱です。記事は `src/content/posts/` に Markdown を追加すると公開されます。
+
+## ページ構成
+
+| URL | 内容 |
+| --- | --- |
+| `/` | トップ（新着記事カード） |
+| `/posts/` | 記事一覧 |
+| `/posts/[slug]/` | 記事詳細 |
+| `/about/` | 運営者情報 |
+| `/privacy/` | プライバシーポリシー・免責事項 |
+
+## 記事の追加
+
+`src/content/posts/example.md` を作成します。
+
+```md
+---
+title: 記事タイトル
+description: 一覧とSEO用の要約（3行まとめにも使います）
+pubDate: 2026-11-01
+updatedDate: 2026-11-02
+category: カテゴリー名
+---
+
+本文
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+任意でアフィリエイトCTAを出す場合:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```yaml
+affiliate:
+  href: https://example.com
+  label: 公式サイトを見る
+  microcopy: ボタン上の短い訴求文
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## コマンド
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Command | Action |
+| --- | --- |
+| `npm run dev` | 開発サーバー（`http://localhost:4321/`） |
+| `npm run build` | 本番ビルド |
+| `npm run preview` | ビルド結果の確認 |
