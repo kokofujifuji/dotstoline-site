@@ -233,6 +233,14 @@ img {
 	margin-inline: auto;
 }
 
+.pr-label {
+	margin: 0 0 0.85rem;
+	color: #8a4b16;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
 .article h1 {
 	margin: 0.5rem 0 1rem;
 	font-size: clamp(1.55rem, 3vw, 2rem);
@@ -252,6 +260,35 @@ img {
 
 .prose ul {
 	padding-left: 1.3rem;
+}
+
+.prose table {
+	width: 100%;
+	margin: 1.2rem 0 0.4rem;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+}
+
+.prose th,
+.prose td {
+	padding: 0.7rem 0.65rem;
+	border: 1px solid var(--border);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose th {
+	background: var(--accent-soft);
+	font-weight: 700;
+}
+
+.disclaimer {
+	margin-top: 2.2rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
+	color: var(--text-muted);
+	font-size: 0.85rem;
+	line-height: 1.75;
 }
 
 .empty-note {

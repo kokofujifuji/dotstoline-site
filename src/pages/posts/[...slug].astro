@@ -16,10 +16,16 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const summaryItems = toSummaryItems(post.data.description);
+const ctas = [...(post.data.affiliate ? [post.data.affiliate] : []), ...(post.data.affiliates ?? [])];
 ---
 
 <Layout title={post.data.title} description={post.data.description.split('\n').join(' ')}>
 	<article class="page-wrap article">
+		{
+			post.data.promotion && (
+				<p class="pr-label">【PR】本ページはプロモーションが含まれています。</p>
+			)
+		}
 		<div class="meta">
 			<span class="category">{post.data.category}</span>
 			<time datetime={post.data.pubDate.toISOString()}>
@@ -39,12 +45,20 @@ const summaryItems = toSummaryItems(post.data.description);
 			<Content />
 		</div>
 		{
-			post.data.affiliate && (
+			ctas.map((cta) => (
 				<AffiliateButton
-					href={post.data.affiliate.href}
-					microcopy={post.data.affiliate.microcopy}
-					label={post.data.affiliate.label}
+					href={cta.href}
+					microcopy={cta.microcopy}
+					label={cta.label}
+					variant={cta.variant}
 				/>
+			))
+		}
+		{
+			post.data.promotion && (
+				<p class="disclaimer">
+					本記事は過去の市場データの振り返りおよび情報提供を目的としており、特定の金融商品の売買を推奨・助言するものではありません。掲載している証券会社・相談サービスへのリンクはアフィリエイト広告を含みます。口座開設・契約の条件は各公式サイトでご確認ください。
+				</p>
 			)
 		}
 		<a class="back-link" href="/posts/">← 一覧へ戻る</a>

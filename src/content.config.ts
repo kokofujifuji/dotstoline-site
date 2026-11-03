@@ -10,12 +10,24 @@ const posts = defineCollection({
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		category: z.string(),
+		promotion: z.boolean().optional(),
 		affiliate: z
 			.object({
 				href: z.string(),
 				label: z.string(),
 				microcopy: z.string(),
+				variant: z.enum(['orange', 'green']).optional(),
 			})
+			.optional(),
+		affiliates: z
+			.array(
+				z.object({
+					href: z.string(),
+					label: z.string(),
+					microcopy: z.string(),
+					variant: z.enum(['orange', 'green']).optional(),
+				}),
+			)
 			.optional(),
 	}),
 });
