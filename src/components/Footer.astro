@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
 	<div class="footer-inner">
 		<p>© {year} {site.name}</p>
 		<nav class="footer-nav" aria-label="フッターナビゲーション">
-			{nav.map((item) => <a href={item.href}>{item.label}</a>)}
+			{nav.map((item) => <a href={item.href}>{'footerLabel' in item ? item.footerLabel : item.label}</a>)}
 		</nav>
 	</div>
 </footer>

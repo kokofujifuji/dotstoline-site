@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ArchiveNav from '../components/ArchiveNav.astro';
 import PostCard from '../components/PostCard.astro';
 import Layout from '../layouts/Layout.astro';
 import { site } from '../site';
@@ -15,26 +16,49 @@ const posts = (await getCollection('posts')).sort(
 			<p class="meta">{site.tagline}</p>
 			<h1>{site.name}</h1>
 			<p class="lead">{site.description}</p>
-			<p class="lead lead-follow">
-				記事は <code>src/content/posts/</code> に Markdown を置くと、この一覧と <a href="/posts/">記事一覧</a> に自動で並びます。
-			</p>
 		</section>
 
-		<section>
-			<h2 class="section-title">新着記事</h2>
-			{
-				posts.length > 0 ? (
-					<div class="card-grid">
-						{posts.map((post) => (
-							<PostCard post={post} />
-						))}
-					</div>
-				) : (
-					<p class="empty-note">
-						まだ記事はありません。<code>src/content/posts/</code> に Markdown（.md）を追加すると、ここに表示されます。
-					</p>
-				)
-			}
-		</section>
+		<div class="home-layout">
+			<div class="home-archive">
+				<ArchiveNav />
+			</div>
+
+			<div class="home-main">
+				<section>
+					<h2 class="section-title">新着記事</h2>
+					{
+						posts.length > 0 ? (
+							<div class="card-grid">
+								{posts.map((post) => (
+									<PostCard post={post} />
+								))}
+							</div>
+						) : (
+							<p class="empty-note">
+								まだ記事はありません。<code>src/content/posts/</code> に Markdown（.md）を追加すると、ここに表示されます。
+							</p>
+						)
+					}
+				</section>
+				<p class="page-note">
+					ドル円の40年は、<a href="/usdjpy/">月末レートのチャート</a>にまとめています。
+				</p>
+			</div>
+
+			<aside class="home-side" aria-label="特集ガイド">
+				<h2 class="section-title">特集ガイド</h2>
+				<ul class="pillar-list">
+					<li>
+						<a class="pillar-item" href="/market-proverbs/">株・相場の重要格言15選</a>
+					</li>
+					<li>
+						<a class="pillar-item" href="/securities-guide/">ネット証券・分析ツール比較</a>
+					</li>
+					<li>
+						<a class="pillar-item" href="/hotel-card-guide/">ホテル系クレジットカード</a>
+					</li>
+				</ul>
+			</aside>
+		</div>
 	</div>
 </Layout>

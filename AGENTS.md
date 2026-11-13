@@ -1,3 +1,7 @@
+## Cost
+
+Keep running cost to the Cursor monthly plan. Do not add paid APIs, API keys, paid Cloudflare products, paid fonts, analytics, email services, or new domains. Stay on static Astro and the Cloudflare Pages free plan. If a change would create a bill, stop and ask first. See `.cursor/rules/no-extra-cost.mdc`.
+
 ## Development
 
 When starting the dev server, use background mode:

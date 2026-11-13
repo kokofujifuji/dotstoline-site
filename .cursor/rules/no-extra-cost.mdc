@@ -1,0 +1,28 @@
+---
+description: Cursor の月額以外の費用を発生させない。有料API・有料ホスティング・追加ドメインを足さない
+alwaysApply: true
+---
+
+# 追加費用を出さない
+
+このサイトのランニングコストは Cursor の月額だけにする。実装・記事・デプロイで、それ以外の請求が生まれる変更はしない。必要そうでも、追加する前にユーザーへ確認して止まる。
+
+続けてよい無料の構成:
+
+- Astro の静的書き出しと、Cloudflare Pages の無料枠（`wrangler pages deploy`）
+- 端末のフォント。Google アドセンスと Google フォーム（利用料なし）
+- 相場データはリポジトリ内の静的ファイル。外部へ取りに行かない
+
+足してはいけないもの:
+
+- API キー、`.env` の秘密情報、実行時の `fetch` による有料・従量 API（株価、為替、AI、メール、決済、解析）
+- Cloudflare の有料プラン、Workers、D1、R2、KV、Workers AI、Images
+- 有料フォント、有料アクセス解析、メール配信、新しいドメイン
+
+```js
+// ❌ 実行のたびに外部 API を叩く
+const rates = await fetch("https://api.example.com/fx");
+
+// ✅ すでに保存した静的データだけを読む
+import rates from "../data/usdjpy-month-end.json";
+```

@@ -6,7 +6,13 @@ const path = Astro.url.pathname;
 
 <header class="site-header">
 	<div class="header-inner">
-		<a class="site-logo" href="/">{site.name}</a>
+		<a class="site-logo" href="/">
+			<img src="/brand-mark.jpg" alt="" width="56" height="56" />
+			<span class="logo-text">
+				<span class="logo-name">{site.logo}</span>
+				<span class="logo-caption">{site.logoCaption}</span>
+			</span>
+		</a>
 		<nav class="nav" aria-label="メインナビゲーション">
 			{
 				nav.map((item) => (

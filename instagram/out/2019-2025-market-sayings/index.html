@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Dots to Line - 2019-2025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #121316;
+      --text-white: #FFFFFF;
+      --accent-gold: #C5A059;
+      --sub-gray: #8E9299;
+      --border-dark: #262930;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      color: var(--text-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      background-color: var(--bg-color);
+      position: relative;
+      overflow: hidden;
+      padding: 110px 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      width: 900px;
+      height: 900px;
+      border-radius: 50%;
+      border: 1px dashed rgba(197, 160, 89, 0.12);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .continuous-line {
+      position: absolute;
+      bottom: 220px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(197,160,89,0.2) 0%, rgba(197,160,89,0.8) 50%, rgba(197,160,89,0.2) 100%);
+      z-index: 1;
+    }
+
+    .gold-dot {
+      width: 18px;
+      height: 18px;
+      background-color: var(--accent-gold);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 212px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 20px rgba(197, 160, 89, 0.6);
+      z-index: 2;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 24px;
+      letter-spacing: 0.15em;
+      color: var(--sub-gray);
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 28px;
+      z-index: 2;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 22px;
+      letter-spacing: 0.2em;
+      color: var(--sub-gray);
+      z-index: 2;
+    }
+
+    .highlight {
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .slide-cover {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cover-year {
+      font-size: 96px;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      color: var(--sub-gray);
+      margin-bottom: 10px;
+      padding-left: 0.25em;
+    }
+
+    .cover-date {
+      font-size: 210px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.0;
+      color: var(--text-white);
+      padding-left: 0.08em;
+    }
+
+    .cover-brand {
+      position: absolute;
+      bottom: 95px;
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      color: rgba(255, 255, 255, 0.45);
+      padding-left: 0.4em;
+    }
+
+    .summary-content {
+      margin: auto 0;
+      z-index: 2;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      border-radius: 16px;
+      padding: 26px 30px;
+    }
+
+    .metric-label {
+      font-size: 26px;
+      color: var(--sub-gray);
+      margin-bottom: 16px;
+    }
+
+    .metric-value {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .metric-diff {
+      font-size: 24px;
+      color: var(--accent-gold);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .headline-list-title {
+      font-size: 26px;
+      color: var(--accent-gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .headline-list {
+      list-style: none;
+    }
+
+    .headline-list li {
+      font-size: 28px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      padding-left: 36px;
+      position: relative;
+      font-weight: 500;
+    }
+
+    .headline-list li::before {
+      content: "●";
+      color: var(--accent-gold);
+      position: absolute;
+      left: 0;
+      font-size: 22px;
+      top: 4px;
+    }
+
+    .dots-container {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      z-index: 2;
+    }
+
+    .dot-item {
+      border-left: 4px solid var(--accent-gold);
+      padding-left: 40px;
+    }
+
+    .dot-number {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 14px;
+    }
+
+    .dot-title {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 22px;
+      color: var(--text-white);
+    }
+
+    .dot-desc {
+      font-size: 31px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .insight-container {
+      margin: auto 0;
+      z-index: 2;
+    }
+
+    .insight-label {
+      font-size: 28px;
+      color: var(--accent-gold);
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .insight-title {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 36px;
+    }
+
+    .comparison-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 40px 50px;
+      margin-bottom: 36px;
+    }
+
+    .comp-point {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .comp-year {
+      font-size: 26px;
+      color: var(--sub-gray);
+      margin-bottom: 10px;
+    }
+
+    .comp-val {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .comp-line {
+      flex: 0 0 72px;
+      height: 3px;
+      background: var(--accent-gold);
+      margin: 0 28px;
+      position: relative;
+    }
+
+    .insight-body {
+      font-size: 33px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .cta-container {
+      margin: auto 0;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .cta-logo-circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-gold);
+      margin: 0 auto 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: rgba(197, 160, 89, 0.05);
+    }
+
+    .cta-logo-line {
+      width: 90px;
+      height: 3px;
+      background: var(--accent-gold);
+      transform: rotate(-35deg);
+      position: relative;
+    }
+
+    .cta-logo-line::before, .cta-logo-line::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      background: var(--text-white);
+      border-radius: 50%;
+      position: absolute;
+      top: -7.5px;
+    }
+    .cta-logo-line::before { left: -10px; background: var(--accent-gold); }
+    .cta-logo-line::after { right: -10px; }
+
+    .cta-catch {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 40px;
+    }
+
+    .cta-sub {
+      font-size: 31px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 65px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      border: 2px solid var(--accent-gold);
+      color: var(--text-white);
+      font-size: 32px;
+      font-weight: 600;
+      padding: 28px 65px;
+      border-radius: 60px;
+      letter-spacing: 0.08em;
+      background: rgba(197, 160, 89, 0.12);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slide slide-cover" id="slide-1">
+    <div class="cover-year">2019</div>
+    <div class="cover-date">2025</div>
+    <div class="continuous-line"></div>
+    <div class="gold-dot"></div>
+    <div class="cover-brand">DOTS TO LINE</div>
+  </div>
+
+  <div class="slide" id="slide-2">
+    <div class="slide-header">
+      <span>2019–2025 MARKET SAYINGS</span>
+      <span>02 / 07</span>
+    </div>
+    <div class="summary-content">
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">日経 2020.3</div>
+          <div class="metric-value">約+82%</div>
+          <div class="metric-diff">16,552円から3万円</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">ナスダック 2022</div>
+          <div class="metric-value">-33.47%</div>
+          <div class="metric-diff">その年の年間</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">日経 2024.8.6</div>
+          <div class="metric-value">+3,217円</div>
+          <div class="metric-diff">前日は-4,451円</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">S&amp;P 2018–25</div>
+          <div class="metric-value">約2.9倍</div>
+          <div class="metric-diff">2,351→6,850.92</div>
+        </div>
+      </div>
+      <div class="headline-list-title">終値で残した5つの「点」</div>
+      <ul class="headline-list">
+        <li>S&amp;Pの1年は約+76%。2倍ではない</li>
+        <li>ビットコインの+150%は、この期間と違う</li>
+        <li>8月5日の-4,451円、翌日+3,217円</li>
+        <li>ズームの高値は568ドル</li>
+        <li>メタの安値は88.09ドル</li>
+      </ul>
+    </div>
+    <div class="continuous-line"></div>
+    <div class="slide-footer">
+      <span>DOTS TO LINE</span>
+      <span>SWIPE ➔</span>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-3">
+    <div class="slide-header">
+      <span>2019–2025 THE DOTS</span>
+      <span>03 / 07</span>
+    </div>
+    <div class="dots-container">
+      <div class="dot-item">
+        <div class="dot-number">DOT 01 / 05</div>
+        <div class="dot-title">日経の底は16,552円。<br>約1年で30,000円。</div>
+        <div class="dot-desc"><span class="highlight">16,552円83銭 ｜ 約+82%</span><br>2020年3月19日の終値。<br>S&amp;P500は2,237.40から3,934.83。<br>約+76%。2倍ではない。</div>
+      </div>
+      <div class="dot-item">
+        <div class="dot-number">DOT 02 / 05</div>
+        <div class="dot-title">2022年のナスダックは、<br>年間で-33.47%。</div>
+        <div class="dot-desc"><span class="highlight">-33.47% ｜ S&amp;Pは-19.4%</span><br>高値から20%は、その年の底ではない。<br>ドル円は115円から151円台。<br>約+31%の円安が同じ年。</div>
+      </div>
+    </div>
+    <div class="continuous-line"></div>
+    <div class="slide-footer">
+      <span>DOTS TO LINE</span>
+      <span>SWIPE ➔</span>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-4">
+    <div class="slide-header">
+      <span>2019–2025 THE DOTS</span>
+      <span>04 / 07</span>
+    </div>
+    <div class="dots-container">
+      <div class="dot-item">
+        <div class="dot-number">DOT 03 / 05</div>
+        <div class="dot-title">8月5日は-4,451円。<br>翌日は+3,217円。</div>
+        <div class="dot-desc"><span class="highlight">-12.4% ｜ 翌日 +3,217円</span><br>終値31,458円は、7月末の39,000円台から。<br>1日では、前日の下落を埋めていない。<br>+2.27%の日とは、大きさが違う。</div>
+      </div>
+      <div class="dot-item">
+        <div class="dot-number">DOT 04 / 05</div>
+        <div class="dot-title">ズームの高値は568ドル。<br>588ドルではない。</div>
+        <div class="dot-desc"><span class="highlight">568ドル ｜ その後60ドル台</span><br>高値からは約-89%。<br>ペロトンは171ドルから3ドル台。<br>高値の端は、残っていない。</div>
+      </div>
+    </div>
+    <div class="continuous-line"></div>
+    <div class="slide-footer">
+      <span>DOTS TO LINE</span>
+      <span>SWIPE ➔</span>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-5">
+    <div class="slide-header">
+      <span>2019–2025 THE DOTS</span>
+      <span>05 / 07</span>
+    </div>
+    <div class="dots-container">
+      <div class="dot-item">
+        <div class="dot-number">DOT 05 / 05</div>
+        <div class="dot-title">S&amp;Pは2,351から6,850。<br>約2.9倍。2.5倍ではない。</div>
+        <div class="dot-desc"><span class="highlight">2018.12.24 ｜ 2025.11.12</span><br>メタの安値は88.09ドル。<br>高値384ドル前後からは約-77%。<br>終点を変えると、倍率は変わる。</div>
+      </div>
+    </div>
+    <div class="continuous-line"></div>
+    <div class="slide-footer">
+      <span>DOTS TO LINE</span>
+      <span>SWIPE ➔</span>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-6">
+    <div class="slide-header">
+      <span>CONNECTING THE DOTS</span>
+      <span>06 / 07</span>
+    </div>
+    <div class="insight-container">
+      <div class="insight-label">HISTORICAL INSIGHT</div>
+      <div class="insight-title">2倍も10倍も、<br>終点の日で変わる。</div>
+      <div class="comparison-box">
+        <div class="comp-point">
+          <div class="comp-year">2020.3.19</div>
+          <div class="comp-val">日経 16,552円<br>約1年で約+82%</div>
+        </div>
+        <div class="comp-line"></div>
+        <div class="comp-point">
+          <div class="comp-year">THE LINE</div>
+          <div class="comp-val highlight">S&amp;P 約+76%<br>2倍ではない</div>
+        </div>
+      </div>
+      <div class="insight-body">8月5日の-4,451円の翌日が、+3,217円。<br>ズームの高値は568ドル。<br>点は、その日の終値。<br>ニュースは点、資産は線。</div>
+    </div>
+    <div class="continuous-line"></div>
+    <div class="slide-footer">
+      <span>DOTS TO LINE</span>
+      <span>SWIPE ➔</span>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-7">
+    <div class="slide-header">
+      <span>ARCHIVE &amp; GUIDE</span>
+      <span>07 / 07</span>
+    </div>
+    <div class="cta-container">
+      <div class="cta-logo-circle">
+        <div class="cta-logo-line"></div>
+      </div>
+      <div class="cta-catch">過去の「点」を繋いで、<br>相場の「線」を読む。</div>
+      <div class="cta-sub">
+        この日のさらに詳しい市場史解説と、<br>
+        インフレ・円安時代の資産防衛ガイドは<br>
+        公式Webサイトで公開しています。
+      </div>
+      <div class="cta-button">プロフィールのリンクからHPへ ➔</div>
+    </div>
+    <div class="continuous-line"></div>
+    <div class="gold-dot"></div>
+    <div class="slide-footer">
+      <span>DOTS TO LINE</span>
+      <span>SAVE THIS POST 🔖</span>
+    </div>
+  </div>
+
+</body>
+</html>

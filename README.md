@@ -1,4 +1,4 @@
-# 時事株価メディア
+# Dots to Line
 
 SEO・アフィリエイト運用を想定した日本語ブログの箱です。記事は `src/content/posts/` に Markdown を追加すると公開されます。
 
@@ -44,3 +44,27 @@ affiliate:
 | `npm run dev` | 開発サーバー（`http://localhost:4321/`） |
 | `npm run build` | 本番ビルド |
 | `npm run preview` | ビルド結果の確認 |
+| `npm run deploy:pages` | ビルドして Cloudflare Pages へアップロード |
+
+## Cloudflare Pages
+
+静的サイトとして `dist/` を公開します。設定は `wrangler.jsonc` にあります。
+
+| 項目 | 値 |
+| --- | --- |
+| プロジェクト名 | `jiji-kabuka-media` |
+| ビルドコマンド | `npm run build` |
+| 出力ディレクトリ | `dist` |
+| Node.js | `22.23.4`（`.nvmrc`） |
+| 公開URL | `https://dotstoline.net` |
+
+初回だけ、自分の Mac で Cloudflare にログインしてからアップロードします。
+
+```bash
+npx wrangler login
+npm run deploy:pages
+```
+
+公開URLは `https://dotstoline.net` です。`www.dotstoline.net` も同じサイトを表示します。別のURLでビルドするときだけ、環境変数 `SITE` で上書きします。
+
+Git 連携で自動デプロイする場合は、GitHub または GitLab にリポジトリを置いてから、Cloudflare の Pages でそのリポジトリを接続します。ビルドコマンドと出力先は上の表と同じです。

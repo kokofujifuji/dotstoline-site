@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import AffiliateButton from '../../components/AffiliateButton.astro';
 import SummaryBox from '../../components/SummaryBox.astro';
 import Layout from '../../layouts/Layout.astro';
-import { formatDate, toSummaryItems } from '../../site';
+import { categoryPath, findCategory, formatDate, tagPath, tagsFor, toSummaryItems } from '../../site';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('posts');
@@ -16,18 +16,30 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const summaryItems = toSummaryItems(post.data.description);
+const category = findCategory(post.data.category);
+const postTags = tagsFor(post.data.tags);
 const ctas = [...(post.data.affiliate ? [post.data.affiliate] : []), ...(post.data.affiliates ?? [])];
 ---
 
 <Layout title={post.data.title} description={post.data.description.split('\n').join(' ')}>
 	<article class="page-wrap article">
 		{
+			/* [ADSENSE_HIDE_START] 審査後にこのコメントを外すと【PR】が戻ります
 			post.data.promotion && (
 				<p class="pr-label">【PR】本ページはプロモーションが含まれています。</p>
 			)
+			[ADSENSE_HIDE_END] */
 		}
 		<div class="meta">
-			<span class="category">{post.data.category}</span>
+			{
+				category ? (
+					<a class="category" href={categoryPath(category.slug)}>
+						{category.label}
+					</a>
+				) : (
+					<span class="category">{post.data.category}</span>
+				)
+			}
 			<time datetime={post.data.pubDate.toISOString()}>
 				公開日 {formatDate(post.data.pubDate)}
 			</time>
@@ -36,6 +48,19 @@ const ctas = [...(post.data.affiliate ? [post.data.affiliate] : []), ...(post.da
 					<time datetime={post.data.updatedDate.toISOString()}>
 						更新日 {formatDate(post.data.updatedDate)}
 					</time>
+				)
+			}
+			{
+				postTags.length > 0 && (
+					<nav class="tag-list" aria-label="テーマ">
+						{
+							postTags.map((tag) => (
+								<a class="category" href={tagPath(tag.slug)}>
+									{tag.label}
+								</a>
+							))
+						}
+					</nav>
 				)
 			}
 		</div>
@@ -57,7 +82,7 @@ const ctas = [...(post.data.affiliate ? [post.data.affiliate] : []), ...(post.da
 		{
 			post.data.promotion && (
 				<p class="disclaimer">
-					本記事は過去の市場データの振り返りおよび情報提供を目的としており、特定の金融商品の売買を推奨・助言するものではありません。掲載している証券会社・相談サービスへのリンクはアフィリエイト広告を含みます。口座開設・契約の条件は各公式サイトでご確認ください。
+					本記事は情報提供を目的としており、特定の金融商品の売買、口座開設、クレジットカードの申し込み、ローン契約を推奨・助言するものではありません。掲載リンクにはアフィリエイト広告が含まれる場合があります。申し込み・契約の条件は各公式サイトでご確認ください。
 				</p>
 			)
 		}

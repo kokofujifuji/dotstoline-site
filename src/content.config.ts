@@ -1,6 +1,9 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { tags } from './site';
+
+const tagSlug = z.enum(tags.map((tag) => tag.slug) as [string, ...string[]]);
 
 const posts = defineCollection({
 	loader: glob({ base: './src/content/posts', pattern: '**/*.md' }),
@@ -10,6 +13,7 @@ const posts = defineCollection({
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		category: z.string(),
+		tags: z.array(tagSlug).optional(),
 		promotion: z.boolean().optional(),
 		affiliate: z
 			.object({

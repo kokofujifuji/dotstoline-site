@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const pageTitle = title ? `${title} | ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 ---
 
@@ -29,6 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="ja_JP" />
 		<title>{pageTitle}</title>
+		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3305342194161371" crossorigin="anonymous"></script>
 	</head>
 	<body>
 		<a class="skip-link" href="#main">本文へスキップ</a>

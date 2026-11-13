@@ -2,17 +2,36 @@
 import { getCollection } from 'astro:content';
 import PostCard from '../../components/PostCard.astro';
 import Layout from '../../layouts/Layout.astro';
+import { categories, categoryPath, tagPath, tags } from '../../site';
 
 const posts = (await getCollection('posts')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
 
-<Layout title="記事一覧" description="時事株価メディアの記事一覧です。株式・経済・投資の基礎をわかりやすくまとめています。">
+<Layout title="記事一覧" description="Dots to Lineの記事一覧です。株式・経済・投資の基礎をわかりやすくまとめています。">
 	<div class="page-wrap">
 		<header class="hero">
 			<h1 class="page-title">記事一覧</h1>
 			<p class="lead">公開日の新しい順に掲載しています。</p>
+			<nav class="category-nav" aria-label="カテゴリ">
+				{
+					categories.map((category) => (
+						<a class="category" href={categoryPath(category.slug)}>
+							{category.label}
+						</a>
+					))
+				}
+			</nav>
+			<nav class="category-nav" aria-label="テーマ">
+				{
+					tags.map((tag) => (
+						<a class="category" href={tagPath(tag.slug)}>
+							{tag.label}
+						</a>
+					))
+				}
+			</nav>
 		</header>
 		{
 			posts.length > 0 ? (

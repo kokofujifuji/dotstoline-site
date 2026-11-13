@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../site';
+
+const formSrc = site.contactFormUrl;
+---
+
+<Layout
+	title="お問い合わせ"
+	description="ご意見、ご感想、広告掲載のご連絡は、お問い合わせフォームから受け付けています。"
+>
+	<div class="page-wrap legal">
+		<h1 class="page-title">お問い合わせ</h1>
+		<p class="lead">
+			当メディアへのご意見、ご感想、または広告掲載・ビジネスに関するお問い合わせは、以下のフォームよりお願いいたします。原則として3営業日以内にご返信いたします。
+		</p>
+		{
+			formSrc ? (
+				<div class="contact-frame">
+					<iframe
+						src={formSrc}
+						title="お問い合わせフォーム"
+						width="100%"
+						height="1100"
+						loading="lazy"
+					>
+						読み込んでいます…
+					</iframe>
+				</div>
+			) : null
+		}
+		<p class="lead lead-follow">
+			フォームが開かない場合は、<a href="https://forms.gle/joBbWQHchYyzJXVc6">お問い合わせフォームを別の画面で開く</a>から送信できます。
+		</p>
+	</div>
+</Layout>
