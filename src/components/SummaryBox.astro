@@ -4,45 +4,12 @@ interface Props {
 	title?: string;
 }
 
-const { items, title = 'この記事の3行まとめ' } = Astro.props;
+const { items, title = '今日のまとめ' } = Astro.props;
 ---
 
 <aside class="summary-box" aria-label={title}>
 	<p class="summary-label">{title}</p>
-	<ol>
+	<ul>
 		{items.map((item) => <li>{item}</li>)}
-	</ol>
+	</ul>
 </aside>
-
-<style>
-	.summary-box {
-		margin: 0 0 1.8rem;
-		padding: 1.05rem 1.15rem 1.15rem;
-		background: #f8faf7;
-		border: 1px solid #d7e3d4;
-		border-left: 4px solid #2f7d4a;
-		border-radius: 10px;
-	}
-
-	.summary-label {
-		margin: 0 0 0.55rem;
-		color: #24633a;
-		font-weight: 700;
-		font-size: 0.92rem;
-		letter-spacing: 0.06em;
-	}
-
-	ol {
-		margin: 0;
-		padding-left: 1.2rem;
-	}
-
-	li {
-		margin: 0.2rem 0;
-		line-height: 1.75;
-	}
-
-	li + li {
-		margin-top: 0.35rem;
-	}
-</style>

@@ -6,9 +6,12 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
 	<div class="footer-inner">
-		<p>© {year} {site.name}</p>
+		<p class="footer-note">
+			※「三代目ドラ息子」「番頭」は演出上の登場人物です。日記の文章はAI（Claude）が書き、公開の判断は人間が行っています。
+		</p>
 		<nav class="footer-nav" aria-label="フッターナビゲーション">
-			{nav.map((item) => <a href={item.href}>{'footerLabel' in item ? item.footerLabel : item.label}</a>)}
+			{nav.map((item) => <a href={item.href}>{item.label}</a>)}
 		</nav>
+		<p>© {year} {site.name}</p>
 	</div>
 </footer>

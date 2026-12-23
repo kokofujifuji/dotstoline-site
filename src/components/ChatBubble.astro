@@ -1,139 +1,19 @@
 ---
+// 三代目と番頭の吹き出し。Markdown の日記では同じクラスの HTML を直接書く（README 参照）。
+import { characters } from '../site';
+
 interface Props {
-	speaker: 'editor' | 'reader';
-	name?: string;
+	speaker: 'son' | 'banto';
 }
 
-const { speaker, name } = Astro.props;
-const isEditor = speaker === 'editor';
-const displayName = name || (isEditor ? 'Dots to Line 編集長' : '読者のホンネ');
-const avatarSrc = isEditor ? '/images/avatar-editor.jpg' : '/images/avatar-reader.jpg';
-const fallback = isEditor ? '編' : '読';
+const { speaker } = Astro.props;
+const who = characters[speaker];
 ---
 
-<div class:list={['chat-row', isEditor ? 'editor' : 'reader']}>
-	<div class="avatar-box">
-		<div class="avatar-frame" data-fallback={fallback}>
-			<img src={avatarSrc} alt={displayName} class="avatar-img" loading="lazy" onerror="this.classList.add('is-broken')" />
-		</div>
-		<span class="avatar-name">{displayName}</span>
-	</div>
-	<div class="bubble-content">
+<div class:list={['chat-row', speaker]}>
+	<img class="chat-avatar" src={who.avatar} alt="" width="64" height="70" loading="lazy" />
+	<div class="chat-body">
+		<p class="chat-name">{who.short}</p>
 		<slot />
 	</div>
 </div>
-
-<style>
-	.chat-row {
-		display: flex;
-		align-items: flex-start;
-		gap: 16px;
-		margin: 28px 0;
-	}
-
-	.chat-row.reader {
-		flex-direction: row-reverse;
-	}
-
-	.avatar-box {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		width: 80px;
-		flex-shrink: 0;
-	}
-
-	.avatar-frame {
-		width: 72px;
-		height: 72px;
-		border-radius: 14px;
-		background: #1a1d24;
-		border: 2px solid #c5a059;
-		overflow: hidden;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-	}
-
-	.chat-row.reader .avatar-frame {
-		border-color: #4a5160;
-	}
-
-	.avatar-img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		display: block;
-	}
-
-	.avatar-img.is-broken {
-		display: none;
-	}
-
-	.avatar-frame:has(.avatar-img.is-broken)::after {
-		content: attr(data-fallback);
-		color: #c5a059;
-		font-weight: 700;
-		font-size: 20px;
-	}
-
-	.avatar-name {
-		font-size: 11px;
-		color: #9ba1ae;
-		margin-top: 6px;
-		text-align: center;
-		line-height: 1.2;
-		font-weight: 600;
-		word-break: keep-all;
-	}
-
-	.bubble-content {
-		background: #1a1d24;
-		border: 1px solid #2e333d;
-		border-left: 3px solid #c5a059;
-		padding: 16px 20px;
-		border-radius: 12px;
-		color: #e2e5ec;
-		font-size: 15px;
-		line-height: 1.75;
-		flex: 1;
-		min-width: 0;
-	}
-
-	.bubble-content :global(p) {
-		margin: 0 0 0.7em;
-		color: inherit;
-	}
-
-	.bubble-content :global(p:last-child) {
-		margin-bottom: 0;
-	}
-
-	.chat-row.reader .bubble-content {
-		border-left: 1px solid #2e333d;
-		border-right: 3px solid #5a6270;
-		background: #15171c;
-	}
-
-	@media (max-width: 640px) {
-		.chat-row {
-			gap: 12px;
-		}
-
-		.avatar-box {
-			width: 64px;
-		}
-
-		.avatar-frame {
-			width: 58px;
-			height: 58px;
-			border-radius: 12px;
-		}
-
-		.bubble-content {
-			padding: 14px 16px;
-			font-size: 14px;
-		}
-	}
-</style>

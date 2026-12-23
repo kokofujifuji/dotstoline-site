@@ -2,48 +2,24 @@
 import { getCollection } from 'astro:content';
 import PostCard from '../../components/PostCard.astro';
 import Layout from '../../layouts/Layout.astro';
-import { categories, categoryPath, tagPath, tags } from '../../site';
+import { site } from '../../site';
 
-const posts = (await getCollection('posts')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = (await getCollection('posts')).sort((a, b) => a.data.day - b.data.day);
 ---
 
-<Layout title="記事一覧" description="Dots to Lineの記事一覧です。株式・経済・投資の基礎をわかりやすくまとめています。">
+<Layout title="日記一覧" description={`${site.name}の日記一覧です。Day 0 から順に読めます。`}>
 	<div class="page-wrap">
-		<header class="hero">
-			<h1 class="page-title">記事一覧</h1>
-			<p class="lead">公開日の新しい順に掲載しています。</p>
-			<nav class="category-nav" aria-label="カテゴリ">
-				{
-					categories.map((category) => (
-						<a class="category" href={categoryPath(category.slug)}>
-							{category.label}
-						</a>
-					))
-				}
-			</nav>
-			<nav class="category-nav" aria-label="テーマ">
-				{
-					tags.map((tag) => (
-						<a class="category" href={tagPath(tag.slug)}>
-							{tag.label}
-						</a>
-					))
-				}
-			</nav>
-		</header>
+		<h1 class="page-title">日記一覧</h1>
+		<p class="lead">Day 0 から順に並べています。はじめての方は Day 0 からどうぞ。</p>
 		{
 			posts.length > 0 ? (
-				<div class="card-grid">
+				<div class="card-list">
 					{posts.map((post) => (
 						<PostCard post={post} />
 					))}
 				</div>
 			) : (
-				<p class="empty-note">
-					まだ記事はありません。<code>src/content/posts/</code> に Markdown（.md）を追加してください。
-				</p>
+				<p class="empty-note">まだ日記はありません。</p>
 			)
 		}
 	</div>

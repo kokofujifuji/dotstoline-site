@@ -1,91 +1,49 @@
 ---
 import { getCollection, render } from 'astro:content';
-import AffiliateButton from '../../components/AffiliateButton.astro';
 import SummaryBox from '../../components/SummaryBox.astro';
 import Layout from '../../layouts/Layout.astro';
-import { categoryPath, findCategory, formatDate, tagPath, tagsFor, toSummaryItems } from '../../site';
+import { formatDate, yen } from '../../site';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('posts');
-	return posts.map((post) => ({
+	const posts = (await getCollection('posts')).sort((a, b) => a.data.day - b.data.day);
+	return posts.map((post, index) => ({
 		params: { slug: post.id },
-		props: { post },
+		props: { post, prev: posts[index - 1], next: posts[index + 1] },
 	}));
 }
 
-const { post } = Astro.props;
+const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
-const summaryItems = toSummaryItems(post.data.description);
-const category = findCategory(post.data.category);
-const postTags = tagsFor(post.data.tags);
-const ctas = [...(post.data.affiliate ? [post.data.affiliate] : []), ...(post.data.affiliates ?? [])];
+const { data } = post;
 ---
 
-<Layout title={post.data.title} description={post.data.description.split('\n').join(' ')}>
+<Layout title={`Day ${data.day}｜${data.title}`} description={data.description}>
 	<article class="page-wrap article">
-		{
-			/* [ADSENSE_HIDE_START] 審査後にこのコメントを外すと【PR】が戻ります
-			post.data.promotion && (
-				<p class="pr-label">【PR】本ページはプロモーションが含まれています。</p>
-			)
-			[ADSENSE_HIDE_END] */
-		}
 		<div class="meta">
+			<span class="day-badge">Day {data.day}</span>
+			<span>{data.period ?? formatDate(data.pubDate)}</span>
 			{
-				category ? (
-					<a class="category" href={categoryPath(category.slug)}>
-						{category.label}
-					</a>
-				) : (
-					<span class="category">{post.data.category}</span>
-				)
-			}
-			<time datetime={post.data.pubDate.toISOString()}>
-				公開日 {formatDate(post.data.pubDate)}
-			</time>
-			{
-				post.data.updatedDate && (
-					<time datetime={post.data.updatedDate.toISOString()}>
-						更新日 {formatDate(post.data.updatedDate)}
-					</time>
-				)
-			}
-			{
-				postTags.length > 0 && (
-					<nav class="tag-list" aria-label="テーマ">
-						{
-							postTags.map((tag) => (
-								<a class="category" href={tagPath(tag.slug)}>
-									{tag.label}
-								</a>
-							))
-						}
-					</nav>
+				data.updatedDate && (
+					<time datetime={data.updatedDate.toISOString()}>更新日 {formatDate(data.updatedDate)}</time>
 				)
 			}
 		</div>
-		<h1>{post.data.title}</h1>
-		<SummaryBox items={summaryItems} />
+		<h1>{data.title}</h1>
+		{data.image && <img class="post-image" src={data.image.src} alt={data.image.alt} loading="lazy" />}
+		{data.summary && <SummaryBox items={data.summary} />}
 		<div class="prose">
 			<Content />
 		</div>
-		{
-			ctas.map((cta) => (
-				<AffiliateButton
-					href={cta.href}
-					microcopy={cta.microcopy}
-					label={cta.label}
-					variant={cta.variant}
-				/>
-			))
-		}
-		{
-			post.data.promotion && (
-				<p class="disclaimer">
-					本記事は情報提供を目的としており、特定の金融商品の売買、口座開設、クレジットカードの申し込み、ローン契約を推奨・助言するものではありません。掲載リンクにはアフィリエイト広告が含まれる場合があります。申し込み・契約の条件は各公式サイトでご確認ください。
-				</p>
-			)
-		}
-		<a class="back-link" href="/posts/">← 一覧へ戻る</a>
+		<aside class="day-ledger" aria-label="この日の収支">
+			<p class="summary-label">この日の収支</p>
+			<p>
+				売上 <strong>{yen(data.sales)}</strong> ／ 経費 <strong>{yen(data.expenses)}</strong>
+			</p>
+		</aside>
+		<nav class="day-nav" aria-label="前後の日記">
+			{prev ? <a href={`/posts/${prev.id}/`}>← Day {prev.data.day}</a> : <span />}
+			<a href="/posts/">日記一覧</a>
+			{next ? <a href={`/posts/${next.id}/`}>Day {next.data.day} →</a> : <span />}
+		</nav>
 	</article>
 </Layout>
